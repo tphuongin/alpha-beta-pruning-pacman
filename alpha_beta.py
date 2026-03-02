@@ -84,12 +84,20 @@ def get_best_action(state, agent=None):
         best_action = legal_actions[0]
         
         for action in legal_actions:
+            # After ghost moves, check next agent
+            next_agent = agent + 1
+            if next_agent > len(state.ghosts):
+                next_agent = 0
+                next_depth = SEARCH_DEPTH - 1
+            else:
+                next_depth = SEARCH_DEPTH
+            
             score = alpha_beta(
                 state.generateSuccessor(agent, action),
-                SEARCH_DEPTH,  
+                next_depth,  
                 -float("inf"),
                 float("inf"),
-                0,  
+                next_agent,
                 ghost_idx
             )
             
